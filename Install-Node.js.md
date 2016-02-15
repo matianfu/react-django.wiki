@@ -16,3 +16,11 @@ https://github.com/nodejs/node
 
 > Don't install node.js from disto package manager!
 
+Using official guide for installation via package manager, choose version 5.x.
+
+https://nodejs.org/en/download/package-manager/
+
+```
+curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
