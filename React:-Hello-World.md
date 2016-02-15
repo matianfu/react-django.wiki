@@ -96,6 +96,30 @@ npm ERR!     /home/ma/examples/hello/npm-debug.log
 
 `npm run` triggers `test` value as a shell script command. Since it exit with error code `1`, npm complains with a bunch of error and warning messages, indicating the `test` command fails. It's not really a problem.
 
+# Install Required Packages
+
+```
+npm install --save-dev react react-dom webpack webpack-dev-server babel babel-preset-es2015 babel-preset-react
+```
+
+This command installs:
+
+* react and react-dom
+* webpack and webpack-dev-server
+* babel, babel-preset-es2015 (ES6 support), babel-preset-react (React/JSX support)
+
+## React
+
+`react` and `react-dom` is the popular javascript framework developed by Facebook. The official website:
+
+https://facebook.github.io/react/
+
+## webpack
+
+`webpack` is a module bundler. It not only bundles javascript files, but also html/css assets.
+
+https://webpack.github.io/
+
 
 
 
