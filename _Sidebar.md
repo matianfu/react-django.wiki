@@ -1,7 +1,7 @@
 # React
 
 * [[Prerequisite|React-Prerequisite]]
-* [[Install NodeJS|Install ]]
+* [[Install Node.js|Install-Node.js ]]
 
 # world
 
