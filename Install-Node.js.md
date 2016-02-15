@@ -21,6 +21,23 @@ Using official guide for installation via package manager, choose version 5.x.
 https://nodejs.org/en/download/package-manager/
 
 ```
-curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
-sudo apt-get install -y nodejs
+$ curl -sL https://deb.nodesource.com/setup_5.x | sudo -E bash -
+$ sudo apt-get install -y nodejs
 ```
+
+After installation, you can check it's version by:
+
+```
+$ node --version
+v5.6.0
+```
+
+Also, you can launch node shell by:
+
+```
+$ node
+> console.log("hello world");
+hello world
+undefined
+> process.exit(0)
+$ 
