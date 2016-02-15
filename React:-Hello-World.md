@@ -96,7 +96,7 @@ npm ERR!     /home/ma/examples/hello/npm-debug.log
 
 `npm run` triggers `test` value as a shell script command. Since it exit with error code `1`, npm complains with a bunch of error and warning messages, indicating the `test` command fails. It's not really a problem.
 
-# Install Required Packages
+# Install webpack
 
 ```
 npm install --save-dev react react-dom webpack webpack-dev-server babel babel-preset-es2015 babel-preset-react
@@ -121,5 +121,8 @@ https://facebook.github.io/react/
 https://webpack.github.io/
 
 
+## babel
+
+`
 
 
