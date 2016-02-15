@@ -41,3 +41,19 @@ hello world
 undefined
 > process.exit(0)
 $ 
+```
+
+# npm
+
+`npm` is Node.js package manager, similar to `pip` or `easy install` for python, or `apt-get` for Debian, or `yum` for Fedora. 
+
+`npm` is automatically installed when installing Node.js.
+
+Check `npm` version by:
+
+```
+$ npm --version
+3.6.0
+```
+
+That's it.
