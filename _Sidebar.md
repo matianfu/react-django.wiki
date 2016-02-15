@@ -1,6 +1,6 @@
 # hello
 
-* hello [[Link Text|WikiLink]]
+* hello [[Link Text|Hello]]
 * world
 
 # world
