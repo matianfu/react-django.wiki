@@ -99,6 +99,37 @@ npm ERR!     /home/ma/examples/hello/npm-debug.log
 # Install webpack
 
 ```
+npm install --save-dev webpack
+```
+
+This is the way `npm` installs Javascript package.
+
+`--save-dev` means the current package (`hello`) will depends on the installed package (`webpack`). This is a development dependency. That is, the installed package is required only for developing current package, but not for deploying or running the current package.
+
+If you want to specify run-time dependencies, which means, if you distribute the current package as npm package, the user (or npm) should install the dependent packages first, you can use `--save` option.
+
+For our development, we have no intention to distribute our project as a standalone package, so `--save-dev` is enough for all dependent packages.
+
+Having a look at `package.json`
+
+```json
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "webpack": "^1.12.13"
+  }
+}
+```
+
+```
 npm install --save-dev react react-dom webpack webpack-dev-server babel babel-preset-es2015 babel-preset-react
 ```
 
@@ -124,5 +155,4 @@ https://webpack.github.io/
 ## babel
 
 `
-
 
