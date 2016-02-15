@@ -98,6 +98,8 @@ npm ERR!     /home/ma/examples/hello/npm-debug.log
 
 # Install webpack
 
+`webpack` is a module bundler. It not only bundles javascript files, but also html/css assets.
+
 ```
 npm install --save-dev webpack
 ```
@@ -129,30 +131,54 @@ Having a look at `package.json`
 }
 ```
 
+`npm` creates a new property in this file, the `devDependencies`, which says for developing `hello` package, the `webpack` package is required, with a version of `1.12.13` or above (but not 2.x.x, see official document for further detail). 
+
+If you set the run-time dependency by `--save`, the dependent package name and version will be set to `dependencies` property accordingly.
+
+`npm install` will install packages in `node_modules` folder. It creates this folder automatically.
+
 ```
-npm install --save-dev react react-dom webpack webpack-dev-server babel babel-preset-es2015 babel-preset-react
+$ tree node_modules
 ```
 
-This command installs:
+You can see there are many packages installed, beside `webpack`. Those packages are all required by `webpack`, either directly or indirectly.
 
-* react and react-dom
-* webpack and webpack-dev-server
-* babel, babel-preset-es2015 (ES6 support), babel-preset-react (React/JSX support)
+Now install `webpack-dev-server` in the same way. `webpack-dev-server` is a simple http server for front-end development.
 
-## React
+```
+npm install --save-dev webpack-dev-server
+```
+
+# Install React
+
+```
+npm install --save-dev react react-dom
+```
 
 `react` and `react-dom` is the popular javascript framework developed by Facebook. The official website:
 
 https://facebook.github.io/react/
 
-## webpack
 
-`webpack` is a module bundler. It not only bundles javascript files, but also html/css assets.
+# Install babel
 
-https://webpack.github.io/
+`babel` is a transformer/trans-compiler/(re-)generator for JavaScript.
 
+https://babeljs.io/
 
-## babel
+```
+$ npm install --save-dev babel babel-preset-es2015 babel-preset-react
+```
 
-`
+`babel` has plug-ins, as listed here: https://babeljs.io/docs/plugins/
+
+If some cutting edge feature or custom extensions need to be supported, the corresponding plug-ins should be installed. Usually several plug-ins are required for a feature. It's hard for developers to remember all their name. 
+
+So `babel` provides `presets`. `preset` means a pre-defined set of plug-ins to support one feature. For example, babel plug-in packages in `babel-preset-es2015` preset are listed in this page:
+
+http://babeljs.io/docs/plugins/preset-es2015/
+
+You can also consider the preset something similar to `meta package` in Debian.
+
+Here we need `babel-preset-es2015` to support JavaScript ES6 and `babel-preset-react` to support React/JSX syntax, respectively.
 
