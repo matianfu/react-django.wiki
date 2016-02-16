@@ -167,8 +167,10 @@ https://facebook.github.io/react/
 
 https://babeljs.io/
 
+> WARNING: babel package is deprecated, install babel-core and babel-loader instead
+
 ```
-$ npm install --save-dev babel babel-preset-es2015 babel-preset-react
+$ npm install --save-dev babel-core babel-loader babel-preset-es2015 babel-preset-react
 ```
 
 `babel` has plug-ins, as listed here: https://babeljs.io/docs/plugins/
@@ -231,9 +233,158 @@ https://chrome.google.com/webstore/
 
 Find and install `React Developer Tools`.
 
+# Directory Structure
 
+We are going to create 2 files, one html template and the other react JavaScript file. The directory looks like:
 
+```
+ma@ma:~/examples/hello$ tree -I node_modules
+.
+├── app
+│   └── js
+│       └── index.js
+├── build
+├── index.html
+├── package.json
+└── webpack.config.js
+```
 
+`index.html` is located at project's root folder. index.js is placed at `app/js/` sub-folder. `app` folder is used to hold all JavaScript source file and `build` folder is used to store the webpack generated bundle file.
+
+```
+mkdir -p app/js
+mkdir build
+```
+
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Hello React</title>
+		<meta charset="utf-8">
+	</head>
+	<body>
+		<div id="app"></div>
+	</body>
+	<script src="/build/bundle.js"></script>
+</html>
+```
+
+**index.js**
+
+```jsx
+var React = require('react')
+var ReactDom = require('react-dom')
+
+// var re = ReactDom.h1(null, "Hello Word");
+console.log("hello");
+
+ReactDom.render(
+	<h1>hello world</h1>, 
+	document.getElementById('app')
+);
+```
+
+# Webpack Configure
+
+Webpack uses a Javascript module as it's configuration file. The file name is `webpack.config.js` and it must be located at project's root folder.
+
+Configurations in this file are used by both `webpack` bundler and `webpack-dev-server`. Create this file and paste the following text.
+
+```
+module.exports = {
+
+        // base dir for resolving entry option
+        context: __dirname,
+
+        entry: './app/js/index',
+
+        output: {
+                path: __dirname + '/build',
+                filename: 'bundle.js'
+        },
+
+        module: {
+                loaders: [
+                        {
+                                test: /\.jsx?$/,
+                                exclude: /node_modules/,
+                                loader: 'babel-loader',
+                                query: {
+                                        presets: ['es2015', 'react']
+                                }
+                        }
+                ]
+        },
+
+        resolve: {
+                moduleDirectories: [ 'node_modules'],
+                extensions: ['', '.js', '.jsx']
+        }
+}
+```
+
+`entry` is the JavaScript program's entry point, something like main function in C/C++.
+
+`output` is the bundle file output directory and file name.
+
+`module` set the transformer/transcompiler modules. here we use babel-loader to process JavaScript source file. The source file name must pass the `test` regex matching. `loader` designates the corresponding source file processor. And `query.presets` contains plugins for `babel`.
+
+Beside JavaScript source files, webpack can also processes CSS files and many other asset files.
+
+`resolve.moduleDirectories` tells webpack where to find modules, and `extensions` specifies module file extensions.
+
+This configuration is a simple and minimal example. There are many other things you can fine tune for both webpack and webpack-dev-server. Be sure to check the official document:
+
+https://webpack.github.io/docs/configuration.html
+
+# Generate Bundle
+
+Command:
+
+```
+node_modules/.bin/webpack
+```
+
+`node_modules/.bin/` contains all executables installed by npm. 
+
+If all files are ready, the output should be something like this:
+
+```
+$ node_modules/.bin/webpack
+Hash: 4355c24a527736b8b529
+Version: webpack 1.12.13
+Time: 916ms
+    Asset    Size  Chunks             Chunk Names
+bundle.js  676 kB       0  [emitted]  main
+    + 159 hidden modules
+```
+
+A bundle file, named as `bundle.js`, which is specified by `webpack.config.js`, is now located in `build` folder.
+
+You can check this file using your favorite IDE or editor, but it is not much helpful for normal developers.
+
+# Run Server
+
+```
+$ node_modules/.bin/webpack-dev-server
+```
+
+This is the simplest form. You can check options by `webpack-dev-server --help`.
+
+# Debug
+
+Launch chrome browser. Go to:
+
+```
+http://localhost:8080
+```
+
+You should see the hello world.
+
+Activating the fantastic chrome developer tools by `ctrl+shift+i`. Notice there is a `React` tab. You can observer the dynamically created DOM tree here. You can also check Javascript objects and put breakpoints here.
 
 ---
 
