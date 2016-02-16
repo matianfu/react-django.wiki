@@ -179,7 +179,7 @@ So `babel` provides `presets`. `preset` means a pre-defined set of plug-ins to s
 
 http://babeljs.io/docs/plugins/preset-es2015/
 
-You can also consider the preset something similar to `meta package` in Debian.
+You may also consider the preset something similar to `meta package` in Debian.
 
 Here we need `babel-preset-es2015` to support JavaScript ES6 and `babel-preset-react` to support React/JSX syntax, respectively.
 
