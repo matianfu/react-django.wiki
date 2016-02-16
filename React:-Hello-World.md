@@ -225,6 +225,11 @@ In menu, choose `View` -> `syntax` -> `Babel` -> `JavaScript (Babel)`, this will
 
 # Install Chrome Extension for React
 
+Launch Chrome or Chromium browser, go to chrome web store:
+
+https://chrome.google.com/webstore/
+
+Find and install `React Developer Tools`.
 
 
 
