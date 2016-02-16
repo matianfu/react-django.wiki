@@ -53,6 +53,7 @@ After this operation, there is a new file created in the current folder, `packag
 
 Official document:
 
+https://docs.npmjs.com/getting-started/using-a-package.json
 https://docs.npmjs.com/files/package.json
 
 It's json formatted and most of it's properties are self-descriptive.
