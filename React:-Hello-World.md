@@ -183,3 +183,55 @@ You may also consider the preset something similar to `meta package` in Debian.
 
 Here we need `babel-preset-es2015` to support JavaScript ES6 and `babel-preset-react` to support React/JSX syntax, respectively.
 
+# Configure Sublime 3
+
+Sublime 3 is an extensible text editor. By installing extensions, it can support many new features.
+
+**Intall Package Control**
+
+Official document:
+
+https://packagecontrol.io/installation
+
+In Sublime 3, choose menu `View` -> `Show Console` to activate Sublime Console (which is a Python shell).
+
+Paste the following text into command line and press `enter`.
+
+```
+import urllib.request,os,hashlib; h = '2915d1851351e5ee549c20394736b442' + '8bc59f460fa1548d1514676163dafc88'; pf = 'Package Control.sublime-package'; ipp = sublime.installed_packages_path(); urllib.request.install_opener( urllib.request.build_opener( urllib.request.ProxyHandler()) ); by = urllib.request.urlopen( 'http://packagecontrol.io/' + pf.replace(' ', '%20')).read(); dh = hashlib.sha256(by).hexdigest(); print('Error validating download (got %s instead of %s), please try manual install' % (dh, h)) if dh != h else open(os.path.join( ipp, pf), 'wb' ).write(by)
+```
+
+It will probably prompt a dialog, saying the ssl library should be installed.
+
+**Install babel-sublime**
+
+Official web site:
+
+https://github.com/babel/babel-sublime
+
+Press `control+shift+p` or click menu `Tools` -> `Command Pallete` to activate command pallete. Input `install` as filter. Select `Package Control: Install Package`. Then input `babel` and select babel to install.
+
+After installation, paste following text into input area and save the file as test.js.
+
+```
+function hello () {
+	return (
+		<div>Hello World</div>
+	);
+}
+```
+
+In menu, choose `View` -> `syntax` -> `Babel` -> `JavaScript (Babel)`, this will set babel plugin as syntax highlighter and content assistant for both ES6 syntax and React/JSX extension.
+
+# Install Chrome Extension for React
+
+
+
+
+
+
+---
+
+# Further Reading
+
+http://survivejs.com/webpack_react/developing_with_webpack/
