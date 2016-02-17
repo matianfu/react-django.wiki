@@ -1,3 +1,5 @@
+# Pure and Impure Functions
+
 Before we proceed any further, it's important that you understand the differenxw between the pure and impure functions.
 
 The pure functions, are the functions whose returned value depends solely on the values of their arguments. Pure functions do not have any observable side-effects, such as netowrk or database calls. The pure functions just calculate the new value, and you can be confident that if you call the pure function with the same set of arguments, you are going to get the same returned value. They are predictable.
