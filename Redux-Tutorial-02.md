@@ -1,3 +1,5 @@
+# Describing State Changes with Actions
+
 The second principle of redux, is that the state tree is read-only. You cannot modify or write to it. Instead anytime you want to change the state, you need to dispatch an action. 
 
 An action is a plain javascript object describing the change. Just like the state is the minimal representation of the data in your app, the action is the minimal representation of the change to data.
