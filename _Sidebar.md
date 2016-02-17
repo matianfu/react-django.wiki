@@ -7,7 +7,7 @@
 ## Redux
 
 * [[Tutorial 01|Redux-Tutorial-01]]
-* [[Tutorial 01|Redux-Tutorial-02]]
+* [[Tutorial 02|Redux-Tutorial-02]]
 
 # Django
 
