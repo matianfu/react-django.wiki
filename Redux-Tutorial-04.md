@@ -1,3 +1,5 @@
+# The Reducer Function
+
 You might have heard that the UI or the view layer is most predictable when it is described as a pure function of the application's state.
 
 This approach was pineered by React but has now been adopted by other frameworks, such as Ember or Angular. 
