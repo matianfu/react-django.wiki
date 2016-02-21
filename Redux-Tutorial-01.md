@@ -2,7 +2,7 @@
 
 The first principle of redux is that whether you app is a really simple one, as this counter example, or a complex application that a lot of ui and data state you are going to represent the whole state of your application as a single javascript object.
 
-All mutations and changes (of) the state in redux are explicit. so it is possible to give  track follow of them. In this case i am logging every state change in the application in the console.
+All mutations and changes (of) the state in redux are explicit. so it is possible to keep track follow of them. In this case i am logging every state change in the application in the console.
 
 You can see that (arh..) in the counter example, there isn't really much state to keep track of. so it can be represented by a javascript number.
 
