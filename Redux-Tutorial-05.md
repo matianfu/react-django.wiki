@@ -29,3 +29,24 @@ Another issue is that rather reducer is normally in control of the application s
 The convention we used in redux, is that, either reducer receives undefined as the state argument, if must returns what is considered to be the initial state of the application. In this case, it would be zero.
 
 [...] with switch statement and i'm going to replace the condition with ES6 default augument. which looks better. I'm also going to replace the function declaration with an arrow function, which has clearer semantics in ES6.
+
+# Example Code in JS Bin
+
+## HTML
+
+You need to add Michael Jackson's Expect library in html, as following:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>JS Bin</title>
+  <script src="https://npmcdn.com/expect/umd/expect.min.js"></script>
+</head>
+<body>
+
+</body>
+</html>
+```
