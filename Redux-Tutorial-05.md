@@ -68,7 +68,7 @@ as following:
 ```js
 'use strict';
 
-var counter = function counter(state, action) {
+var counter = function(state, action) {
   
   if (typeof state === 'undefined') {
     return 0;
