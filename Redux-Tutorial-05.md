@@ -66,8 +66,14 @@ as following:
 3. select `ES6/Babel` (instead of default `JavaScript`) in JavaScript panel. 
 
 ```js
-const counter = (state = 0, action) => {
-    
+'use strict';
+
+var counter = function counter(state, action) {
+  
+  if (typeof state === 'undefined') {
+    return 0;
+  }
+  
   switch (action.type) {
     case 'INCREMENT':
       return state + 1;
@@ -76,7 +82,7 @@ const counter = (state = 0, action) => {
     default:
       return state;
   }
-}
+};
 
 expect(
   counter(0, { type: 'INCREMENT'})
