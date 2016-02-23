@@ -34,7 +34,9 @@ The convention we used in redux, is that, either reducer receives undefined as t
 
 ## HTML
 
-You need to add Michael Jackson's Expect library in html, as following:
+https://github.com/mjackson/expect
+
+You need to add Michael Jackson's Expect library into html as following:
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +45,7 @@ You need to add Michael Jackson's Expect library in html, as following:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>JS Bin</title>
-  <script src="https://npmcdn.com/expect/umd/expect.min.js"></script>
+  **<script src="https://npmcdn.com/expect/umd/expect.min.js"></script>**
 </head>
 <body>
 
