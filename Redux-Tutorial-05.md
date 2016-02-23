@@ -53,6 +53,8 @@ You need to add Michael Jackson's Expect library in html, as following:
 
 ## JavaScript
 
+select javascript and console tab. uncheck `Auto-run JS` in the top-right corner.
+
 ```js
 const counter = (state = 0, action) => {
     
